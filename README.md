@@ -1,7 +1,7 @@
 # C++ Engine Deployment Guide
-> **Status: Work in Progress**
+> **Status: Active — Final Stage (Section 21: Lambda Expressions)**
 
-To initialize the logic engine within the Ubuntu environment, the engineering team (me) utilizes a standardized deployment architecture featuring an isolated binary directory for optimal workspace hygiene.
+To initialize the logic engine within the Ubuntu (WSL2) environment, the engineering team (me) utilizes a standardized deployment architecture featuring an isolated binary directory for optimal workspace hygiene.
 
 ---
 
@@ -17,14 +17,14 @@ The general development workflow is:
 
 Code may be reviewed by LLMs for:
 
-* Potential bugs or edge cases
-* C++ language correctness
-* Code quality and readability
-* Alternative implementations
-* Performance considerations
-* Modern C++ practices
-* Potential undefined behavior
-* Opportunities for improvement
+- Potential bugs or edge cases
+- C++ language correctness
+- Code quality and readability
+- Alternative implementations
+- Performance and algorithmic complexity considerations
+- Modern C++ practices (C++17 / C++20)
+- Potential undefined behavior
+- Opportunities for improvement
 
 The resulting suggestions are then manually reviewed and cross-checked by the author before being accepted.
 
@@ -38,18 +38,18 @@ Particularly in languages such as C++, developers should understand what their c
 
 This is especially important when dealing with concepts such as:
 
-* Memory management
-* Object lifetime
-* Ownership
-* References and pointers
-* Copy and move semantics
-* Constructors and destructors
-* Undefined behavior
-* Templates
-* Iterators and ranges
-* Concurrency
-* Compilation and linking
-* Runtime behavior
+- Memory management and alignment
+- Object lifetime and RAII
+- Ownership and smart pointers
+- References and raw pointers
+- Copy and move semantics (L-values vs. R-values)
+- Constructors, destructors, and virtual dispatch
+- Undefined behavior
+- Function and class templates
+- STL containers, iterators, ranges, and algorithmic complexity
+- Functors and closures (Lambda expressions)
+- Compilation, preprocessing, and linking
+- Runtime behavior
 
 The objective is therefore not merely to produce code that compiles or passes a test.
 
@@ -72,15 +72,17 @@ Utilize this for one-off scripts or quick experimentation.
 Replace `<filename>` with the target source file:
 
 ```bash
-g++ <filename>.cpp -o bin/<filename>
+g++ -std=c++20 <filename>.cpp -o bin/<filename>
+
 ```
 
 > **Architecture Note:** The `-o bin/<filename>` flag explicitly routes the compiled executable into the dedicated `bin/` directory. This isolates binaries from source code, preventing workspace clutter and keeping generated artifacts separated from version-controlled source files.
 
-For additional diagnostics, compilation can be performed with warning flags:
+For full compiler diagnostics and debugging symbols, compilation can be performed with warning and debug flags:
 
 ```bash
-g++ <filename>.cpp -Wall -Wextra -o bin/<filename>
+g++ -std=c++20 -Wall -Wextra -g <filename>.cpp -o bin/<filename>
+
 ```
 
 ---
@@ -89,13 +91,12 @@ g++ <filename>.cpp -Wall -Wextra -o bin/<filename>
 
 For standardized builds and multi-file projects, utilize the automated `make` pipeline.
 
-The repository Makefile enforces the configured C++ standard and compiler diagnostics.
+The repository Makefile enforces the configured C++20 standard, compiler diagnostics, and debug symbols:
 
 ```bash
 make
-```
 
-The current build configuration uses ISO C++20 with additional compiler warnings enabled.
+```
 
 ---
 
@@ -107,6 +108,7 @@ Unix-based systems require the relative path to be explicitly specified when exe
 
 ```bash
 ./bin/<filename>
+
 ```
 
 A successful compilation confirms that the compiler accepted the program according to the configured language rules and diagnostics.
@@ -128,17 +130,18 @@ Compilation is therefore only one stage of the verification process.
 
 To ensure that stale binaries do not interfere with development, the environment can be fully purged.
 
-This simulates a clean rebuild by removing generated binaries from the `bin/` directory.
+This simulates a clean rebuild by removing generated binaries from the `bin/` directory:
 
 ```bash
 make clean
+
 ```
 
 A clean build can subsequently be performed with:
 
 ```bash
-make clean
-make
+make clean && make
+
 ```
 
 This ensures that the executable is generated from the current source tree rather than relying on previously generated artifacts.
@@ -149,16 +152,16 @@ This ensures that the executable is generated from the current source tree rathe
 
 The current deployment profile utilizes the following architectural constraints:
 
-| Component          | Specification      |
-| ------------------ | ------------------ |
-| **Language**       | C++                |
-| **Standard**       | ISO C++20          |
-| **Compiler**       | GNU C++ (`g++`)    |
-| **Build System**   | GNU Make           |
-| **Diagnostics**    | `-Wall`, `-Wextra` |
-| **Binary Path**    | `./bin/`           |
-| **Environment**    | Ubuntu             |
-| **Source Control** | Git                |
+| Component | Specification |
+| --- | --- |
+| **Language** | C++ |
+| **Standard** | ISO C++20 (`-std=c++20`) |
+| **Compiler** | GNU C++ (`g++`) |
+| **Build System** | GNU Make |
+| **Diagnostics** | `-Wall`, `-Wextra`, `-g` |
+| **Binary Path** | `./bin/` |
+| **Environment** | Linux Ubuntu (WSL2) |
+| **Source Control** | Git & GitHub CLI (`gh`) |
 
 ---
 
@@ -170,23 +173,21 @@ The goal is not simply to make programs work, but to understand the language and
 
 C++ provides a particularly good environment for this approach because relatively small pieces of code can expose important concepts involving:
 
-* Compilation
-* Linking
-* Memory
-* Object lifetime
-* Value categories
-* Ownership
-* Resource management
-* Abstraction
-* Performance
-* The standard library
+* Compilation and linking
+* Stack vs. Heap memory layout
+* Object lifetime and RAII
+* Value categories and move semantics
+* Ownership and resource management
+* Zero-cost abstractions
+* Performance and cache locality
+* The Standard Template Library (STL)
 * Hardware-level behavior
 
 Newer language and standard-library features may also be used when appropriate.
 
-Although the primary course material associated with this repository targets C++17, the repository itself uses **C++20** where useful.
+Although the primary course material associated with this repository targets C++14/C++17, the repository itself uses **C++20** where useful.
 
-For example, C++20 ranges and views may be used even when the underlying programming concept was originally introduced using older C++ syntax.
+For example, C++20 ranges, views, and modern container idioms may be used even when the underlying programming concept was originally introduced using older C++ syntax.
 
 The purpose is to understand both the underlying concept and the modern way of expressing it.
 
@@ -224,9 +225,9 @@ Feel free to take inspiration from the implementations, modify them, break them,
 
 ## 9. Course Context & C++20 Adaptation
 
-This repository was originally built while following the highly acclaimed course **"Beginning C++ Programming - From Beginner to Beyond"** by Frank Mitropoulos. 
+This repository was originally built while following the acclaimed course **"Beginning C++ Programming - From Beginner to Beyond"** by Dr. Frank Mitropoulos.
 
-While the original course curriculum focuses heavily on foundational Modern C++ (C++14 and C++17) to match current industry standards, this repository deliberately pushes the boundaries by implementing **C++20** features, modern build systems (Makefiles), and advanced memory management techniques. 
+While the original course curriculum focuses heavily on foundational Modern C++ (C++14 and C++17) to match industry standards, this repository deliberately pushes the boundaries by implementing **C++20** features, automated build systems (`Makefile`), defensive input parsing, and strict compiler diagnostics.
 
 The exercises contained here solve the instructor's challenges but often diverge into custom architectures, modular header-only designs, and modern C++ standard library utilities not covered in the base material.
 
@@ -234,16 +235,17 @@ The exercises contained here solve the instructor's challenges but often diverge
 
 ## 10. Repository Structure
 
-The workspace is organized chronologically by course sections, progressing from basic mechanics to advanced Object-Oriented Programming and STL features:
+The workspace is organized chronologically by course sections, progressing from low-level fundamentals to advanced Object-Oriented Programming, the Standard Template Library (STL), and Modern C++ functional patterns:
 
-- `section_4` to `section_12`: Fundamentals (Arrays, Vectors, Pointers, Functions, and Memory Allocation).
-- `section_13`: Object-Oriented Programming (Classes, Objects, Constructors).
-- `section_14`: Operator Overloading.
-- `section_15`: Inheritance and Polymorphism.
-- `section_16`: Polymorphism (Virtual functions, Abstract classes).
-- `section_17`: Smart Pointers (`std::unique_ptr`, `std::shared_ptr`, `std::weak_ptr`).
-- `section_18`: Exception Handling (Custom classes, Stack Unwinding).
-- `section_19`: I/O and Streams.
-- `section_20`: Standard Template Library (`standard_template_library/` — Function & Class Templates, Custom `Array<T, N>`, Iterators, Algorithms, `std::array`, `std::vector`, `std::deque`, and Palindrome Challenge).
+* `section_4` to `section_12`: Language Fundamentals (Control Flow, Arrays, `std::vector`, C-Style & `std::string`, Functions, Raw Pointers, References, and Dynamic Memory Allocation).
+* `section_13`: Object-Oriented Programming (Classes, Encapsulation, Constructors/Destructors, Copy & Move Semantics, `const` Correctness, `static` Members, and Friends).
+* `section_14`: Operator Overloading (Member vs. Non-Member Overloads, Copy/Move Assignment, Stream Insertion/Extraction).
+* `section_15`: Inheritance (Base & Derived Hierarchies, Constructor/Destructor Chaining, Copy/Move with Inheritance, Method Redefinition).
+* `section_16`: Polymorphism (Dynamic Binding, `virtual` Functions, `override`/`final` Specifiers, Pure Virtual Functions, Abstract Classes & Interfaces).
+* `section_17`: Smart Pointers (RAII, `std::unique_ptr`, `std::shared_ptr`, `std::weak_ptr`, Custom Deleters).
+* `section_18`: Exception Handling (Stack Unwinding, User-Defined Exception Hierarchies, `noexcept`, `std::exception`).
+* `section_19`: I/O and Streams (Stream Manipulators, File I/O via `std::ifstream`/`std::ofstream`, String Streams via `std::istringstream`/`std::ostringstream`).
+* `section_20`: Standard Template Library (`standard_template_library/` — Function & Class Templates, Custom Generic `Array<T, N>`, Iterators, STL Algorithms, Sequence Containers [`std::array`, `std::vector`, `std::deque`, `std::list`, `std::forward_list`], Associative Containers [`std::set`, `std::map`], Container Adaptors [`std::stack`, `std::queue`, `std::priority_queue`], and all 4 Section Challenges).
+* `section_21`: Lambda Expressions (`lambdas/` — Function Objects/Functors, Stateless & Stateful Lambda Expressions, Capture Lists, and STL Algorithm Integration).
 
 Each section contains its own isolated implementation files and, where applicable, custom Makefiles for binary orchestration.
