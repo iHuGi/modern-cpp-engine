@@ -1,5 +1,7 @@
 # C++ Engine Deployment Guide
-> **Status: Active — Final Stage (Section 21: Lambda Expressions)**
+> **Status: Completed — Certified (November 28, 2026)**
+> **Course:** [Beginning C++ Programming - From Beginner to Beyond (46h)](https://www.udemy.com/course/beginning-c-plus-plus-programming/)
+> **Certificate:** [UC-a66b007c-eb33-4db9-abec-48da407dbb08](https://ude.my/UC-a66b007c-eb33-4db9-abec-48da407dbb08)
 
 To initialize the logic engine within the Ubuntu (WSL2) environment, the engineering team (me) utilizes a standardized deployment architecture featuring an isolated binary directory for optimal workspace hygiene.
 
@@ -7,7 +9,7 @@ To initialize the logic engine within the Ubuntu (WSL2) environment, the enginee
 
 ## 1. AI-Assisted Development & Code Verification
 
-All C++ code in this repository was written manually by the author.
+The vast majority of the C++ code in this repository was written manually by the author.
 
 LLMs were used as development and review tools rather than as replacements for implementation or understanding.
 
@@ -48,6 +50,7 @@ This is especially important when dealing with concepts such as:
 - Function and class templates
 - STL containers, iterators, ranges, and algorithmic complexity
 - Functors and closures (Lambda expressions)
+- Unscoped and type-safe scoped enumerations (`enum class`)
 - Compilation, preprocessing, and linking
 - Runtime behavior
 
@@ -63,7 +66,7 @@ Final responsibility for the code remains with the human author.
 
 The human-readable C++ source code must be translated into an executable binary using the GNU C++ compiler (`g++`).
 
-We support two primary deployment methods.
+Two primary deployment methods are supported.
 
 ### Method A: Manual Payload Routing (Direct CLI)
 
@@ -73,7 +76,6 @@ Replace `<filename>` with the target source file:
 
 ```bash
 g++ -std=c++20 <filename>.cpp -o bin/<filename>
-
 ```
 
 > **Architecture Note:** The `-o bin/<filename>` flag explicitly routes the compiled executable into the dedicated `bin/` directory. This isolates binaries from source code, preventing workspace clutter and keeping generated artifacts separated from version-controlled source files.
@@ -82,7 +84,6 @@ For full compiler diagnostics and debugging symbols, compilation can be performe
 
 ```bash
 g++ -std=c++20 -Wall -Wextra -g <filename>.cpp -o bin/<filename>
-
 ```
 
 ---
@@ -95,7 +96,6 @@ The repository Makefile enforces the configured C++20 standard, compiler diagnos
 
 ```bash
 make
-
 ```
 
 ---
@@ -108,19 +108,18 @@ Unix-based systems require the relative path to be explicitly specified when exe
 
 ```bash
 ./bin/<filename>
-
 ```
 
 A successful compilation confirms that the compiler accepted the program according to the configured language rules and diagnostics.
 
 It does **not** guarantee that the program is free from:
 
-* Logic errors
-* Runtime errors
-* Undefined behavior
-* Incorrect assumptions
-* Performance issues
-* Incorrect output
+- Logic errors
+- Runtime errors
+- Undefined behavior
+- Incorrect assumptions
+- Performance issues
+- Incorrect output
 
 Compilation is therefore only one stage of the verification process.
 
@@ -134,14 +133,12 @@ This simulates a clean rebuild by removing generated binaries from the `bin/` di
 
 ```bash
 make clean
-
 ```
 
 A clean build can subsequently be performed with:
 
 ```bash
 make clean && make
-
 ```
 
 This ensures that the executable is generated from the current source tree rather than relying on previously generated artifacts.
@@ -150,7 +147,7 @@ This ensures that the executable is generated from the current source tree rathe
 
 ## 5. Engineering Specifications
 
-The current deployment profile utilizes the following architectural constraints:
+The deployment profile utilizes the following architectural constraints:
 
 | Component | Specification |
 | --- | --- |
@@ -167,23 +164,23 @@ The current deployment profile utilizes the following architectural constraints:
 
 ## 6. Development Philosophy
 
-This repository is primarily a learning and experimentation environment.
+This repository serves as a learning and experimentation environment.
 
 The goal is not simply to make programs work, but to understand the language and the underlying engineering concepts.
 
 C++ provides a particularly good environment for this approach because relatively small pieces of code can expose important concepts involving:
 
-* Compilation and linking
-* Stack vs. Heap memory layout
-* Object lifetime and RAII
-* Value categories and move semantics
-* Ownership and resource management
-* Zero-cost abstractions
-* Performance and cache locality
-* The Standard Template Library (STL)
-* Hardware-level behavior
+- Compilation and linking
+- Stack vs. Heap memory layout
+- Object lifetime and RAII
+- Value categories and move semantics
+- Ownership and resource management
+- Zero-cost abstractions
+- Performance and cache locality
+- The Standard Template Library (STL)
+- Hardware-level behavior
 
-Newer language and standard-library features may also be used when appropriate.
+Newer language and standard-library features are also used when appropriate.
 
 Although the primary course material associated with this repository targets C++14/C++17, the repository itself uses **C++20** where useful.
 
@@ -203,49 +200,55 @@ AI assistance can accelerate development, identify potential problems, and provi
 
 It does not replace understanding.
 
-The final code should therefore be explainable by the human who wrote and accepted it.
+The final code must therefore remain explainable by the human who wrote and accepted it.
 
 ---
 
 ## 8. Repository Intent
 
-This repository is intended to serve as a public record of the author's progression through C++.
+This repository serves as a public record of the author's progression through Modern C++.
 
 The exercises and implementations are made available so that other developers and learners can:
 
-* Inspect the solutions
-* Study alternative approaches
-* Compare implementations
-* Experiment with the code
-* Use the repository as a learning reference
+- Inspect the solutions
+- Study alternative approaches
+- Compare implementations
+- Experiment with the code
+- Use the repository as a learning reference
 
 Feel free to take inspiration from the implementations, modify them, break them, improve them, and most importantly, **understand them**.
 
 ---
 
-## 9. Course Context & C++20 Adaptation
+## 9. Course Context, Completion & C++20 Adaptation
 
-This repository was originally built while following the acclaimed course **"Beginning C++ Programming - From Beginner to Beyond"** by Dr. Frank Mitropoulos.
+This repository was built while completing **["Beginning C++ Programming - From Beginner to Beyond"](https://www.udemy.com/course/beginning-c-plus-plus-programming/)** (46 total hours) by Dr. Frank Mitropoulos and Tim Buchalka's Learn Programming Academy.
 
-While the original course curriculum focuses heavily on foundational Modern C++ (C++14 and C++17) to match industry standards, this repository deliberately pushes the boundaries by implementing **C++20** features, automated build systems (`Makefile`), defensive input parsing, and strict compiler diagnostics.
+- **Completion Date:** November 28, 2026
+- **Course URL:** [udemy.com/course/beginning-c-plus-plus-programming](https://www.udemy.com/course/beginning-c-plus-plus-programming/)
+- **Certificate ID:** `UC-a66b007c-eb33-4db9-abec-48da407dbb08`
+- **Verification URL:** [ude.my/UC-a66b007c-eb33-4db9-abec-48da407dbb08](https://ude.my/UC-a66b007c-eb33-4db9-abec-48da407dbb08)
 
-The exercises contained here solve the instructor's challenges but often diverge into custom architectures, modular header-only designs, and modern C++ standard library utilities not covered in the base material.
+While the original course curriculum focuses heavily on foundational Modern C++ (C++14 and C++17) to match industry standards, this repository deliberately adopts **C++20** features, automated build systems (`Makefile`), defensive input parsing, and strict compiler diagnostics.
+
+The exercises contained here solve the instructor's challenges while frequently extending into custom architectures, modular header-only designs, and modern C++ standard library utilities beyond the base material.
 
 ---
 
 ## 10. Repository Structure
 
-The workspace is organized chronologically by course sections, progressing from low-level fundamentals to advanced Object-Oriented Programming, the Standard Template Library (STL), and Modern C++ functional patterns:
+The workspace is organized chronologically by course sections, progressing from low-level fundamentals to advanced Object-Oriented Programming, the Standard Template Library (STL), functional patterns, and type-safe enumerations:
 
-* `section_4` to `section_12`: Language Fundamentals (Control Flow, Arrays, `std::vector`, C-Style & `std::string`, Functions, Raw Pointers, References, and Dynamic Memory Allocation).
-* `section_13`: Object-Oriented Programming (Classes, Encapsulation, Constructors/Destructors, Copy & Move Semantics, `const` Correctness, `static` Members, and Friends).
-* `section_14`: Operator Overloading (Member vs. Non-Member Overloads, Copy/Move Assignment, Stream Insertion/Extraction).
-* `section_15`: Inheritance (Base & Derived Hierarchies, Constructor/Destructor Chaining, Copy/Move with Inheritance, Method Redefinition).
-* `section_16`: Polymorphism (Dynamic Binding, `virtual` Functions, `override`/`final` Specifiers, Pure Virtual Functions, Abstract Classes & Interfaces).
-* `section_17`: Smart Pointers (RAII, `std::unique_ptr`, `std::shared_ptr`, `std::weak_ptr`, Custom Deleters).
-* `section_18`: Exception Handling (Stack Unwinding, User-Defined Exception Hierarchies, `noexcept`, `std::exception`).
-* `section_19`: I/O and Streams (Stream Manipulators, File I/O via `std::ifstream`/`std::ofstream`, String Streams via `std::istringstream`/`std::ostringstream`).
-* `section_20`: Standard Template Library (`standard_template_library/` — Function & Class Templates, Custom Generic `Array<T, N>`, Iterators, STL Algorithms, Sequence Containers [`std::array`, `std::vector`, `std::deque`, `std::list`, `std::forward_list`], Associative Containers [`std::set`, `std::map`], Container Adaptors [`std::stack`, `std::queue`, `std::priority_queue`], and all 4 Section Challenges).
-* `section_21`: Lambda Expressions (`lambdas/` — Function Objects/Functors, Stateless & Stateful Lambda Expressions, Capture Lists, and STL Algorithm Integration).
+- `section_4` to `section_12`: Language Fundamentals (Control Flow, Arrays, `std::vector`, C-Style & `std::string`, Functions, Raw Pointers, References, and Dynamic Memory Allocation).
+- `section_13`: Object-Oriented Programming (Classes, Encapsulation, Constructors/Destructors, Copy & Move Semantics, `const` Correctness, `static` Members, and Friends).
+- `section_14`: Operator Overloading (Member vs. Non-Member Overloads, Copy/Move Assignment, Stream Insertion/Extraction).
+- `section_15`: Inheritance (Base & Derived Hierarchies, Constructor/Destructor Chaining, Copy/Move with Inheritance, Method Redefinition).
+- `section_16`: Polymorphism (Dynamic Binding, `virtual` Functions, `override`/`final` Specifiers, Pure Virtual Functions, Abstract Classes & Interfaces).
+- `section_17`: Smart Pointers (RAII, `std::unique_ptr`, `std::shared_ptr`, `std::weak_ptr`, Custom Deleters).
+- `section_18`: Exception Handling (Stack Unwinding, User-Defined Exception Hierarchies, `noexcept`, `std::exception`).
+- `section_19`: I/O and Streams (Stream Manipulators, File I/O via `std::ifstream`/`std::ofstream`, String Streams via `std::istringstream`/`std::ostringstream`).
+- `section_20`: Standard Template Library (`standard_template_library/` — Function & Class Templates, Custom Generic `Array<T, N>`, Iterators, STL Algorithms, Sequence Containers [`std::array`, `std::vector`, `std::deque`, `std::list`, `std::forward_list`], Associative Containers [`std::set`, `std::map`], Container Adaptors [`std::stack`, `std::queue`, `std::priority_queue`], and all 4 Section Challenges).
+- `section_21`: Lambda Expressions (`lambdas/` — Function Objects/Functors, Stateless & Stateful Lambda Expressions, Capture Lists, and STL Algorithm Integration).
+- `section_23`: Enumerations (`enumerations/` — Unscoped Enumerations, Scoped Enumerations [`enum class`], Nested Class Enumerations, `std::underlying_type_t`, Stream Insertion/Extraction, and Runtime Validation).
 
 Each section contains its own isolated implementation files and, where applicable, custom Makefiles for binary orchestration.
